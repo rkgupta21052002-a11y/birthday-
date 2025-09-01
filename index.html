@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 20px;
+      color: #ff006e;
+      text-shadow: 2px 2px #fff;
+      animation: bounce 1s infinite alternate;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 10px;
+      color: #333;
+    }
+
+    .photo {
+      margin: 20px auto;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 0 20px #ff006e;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cake {
+      width: 250px;
+      margin: 20px auto;
+      animation: spin 6s linear infinite;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      animation: float 6s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-110vh) rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Birthday <span id="name">GAURAV BHAIYA</span> 🎉</h1>
+  <h2>Wishing you lots of cake, laughter & fun! 🎂</h2>
+
+  <!-- Personal Photo -->
+  <div class="photo">
+    <img src="https://i.postimg.cc/J4NQcRMd/gaurav-bhai.jpg" alt="Birthday Person">
+  </div>
+
+  <!-- Cake -->
+  <img src="https://i.ibb.co/2yR3V1P/cake.png" alt="Cake" class="cake">
+
+  <!-- Balloons -->
+  <img src="https://i.ibb.co/7WymS1T/balloon.png" class="balloon" style="left:10%; animation-delay:0s;">
+  <img src="https://i.ibb.co/7WymS1T/balloon.png" class="balloon" style="left:40%; animation-delay:2s;">
+  <img src="https://i.ibb.co/7WymS1T/balloon.png" class="balloon" style="left:70%; animation-delay:4s;">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Birthday Song -->
+  <audio autoplay loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+    🎶 Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // 🎈 Change Name in Code
+    document.getElementById("name").innerText = "Gaurav"; // 👈 Edit this name
+
+    // 🎊 Confetti Animation
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    for (let i = 0; i < 150; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 10,
+        h: 20,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        speed: Math.random() * 5 + 2,
+        rotation: Math.random() * 360
+      });
+    }
+
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        p.rotation += 5;
+        if (p.y > canvas.height) p.y = -20;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      requestAnimationFrame(update);
+    }
+    update();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
